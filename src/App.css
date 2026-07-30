@@ -1,0 +1,406 @@
+/* ---- Layout ---- */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ---- Header ---- */
+
+.site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.brand-bolt {
+  font-size: 1.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.brand-tag {
+  color: var(--text-primary);
+}
+
+.brand-shoes {
+  color: var(--accent-text);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav a:hover {
+  color: var(--text-primary);
+}
+
+.nav-shop-all {
+  color: var(--accent-text) !important;
+  font-weight: 700;
+}
+
+.nav-shop-all:hover {
+  opacity: 0.7;
+}
+
+/* ---- Cart button ---- */
+
+.cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.cart-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #000;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+  animation: badgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes badgePop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+/* ---- Theme toggle ---- */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px 5px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.theme-toggle-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  color: #000;
+}
+
+/* ---- Hero ---- */
+
+.hero {
+  padding: 80px 0 72px;
+  position: relative;
+  background: var(--hero-bg);
+  animation: heroFlash 1.5s ease-out forwards;
+  transition: background 0.25s ease;
+}
+
+@keyframes heroFlash {
+  0%,  42%, 100% { background: var(--hero-bg); }
+  46%            { background: var(--hero-flash-a); }
+  60%            { background: var(--hero-flash-b); }
+  63%            { background: var(--hero-bg); }
+  70%            { background: var(--hero-flash-c); }
+  73%            { background: var(--hero-bg); }
+}
+
+.hero-bolt {
+  position: absolute;
+  right: clamp(40px, 8vw, 160px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(120px, 18vw, 240px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bolt-svg {
+  width: 100%;
+  height: auto;
+  animation: boltStrike 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes boltStrike {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scaleY(0.3);
+    filter: brightness(1) drop-shadow(0 0 0px var(--accent));
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    filter: brightness(2.5) drop-shadow(0 0 40px var(--accent));
+  }
+  50% {
+    opacity: 0.15;
+    filter: brightness(6) drop-shadow(0 0 80px var(--accent));
+  }
+  62% {
+    opacity: 1;
+    filter: brightness(1.8) drop-shadow(0 0 28px var(--accent));
+  }
+  72% {
+    opacity: 0.25;
+    filter: brightness(4) drop-shadow(0 0 60px var(--accent));
+  }
+  85% {
+    opacity: 1;
+    filter: brightness(1.2) drop-shadow(0 0 12px var(--accent));
+  }
+  100% {
+    opacity: 0.09;
+    transform: translateY(0) scaleY(1);
+    filter: brightness(1) drop-shadow(0 0 6px var(--accent));
+  }
+}
+
+/* Bolt is more visible in light mode */
+[data-theme="light"] .bolt-svg {
+  animation: boltStrikeLight 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes boltStrikeLight {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scaleY(0.3);
+    filter: brightness(1) drop-shadow(0 0 0px #b8a000);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    filter: brightness(1.2) drop-shadow(0 0 30px #c8b000);
+  }
+  50% {
+    opacity: 0.3;
+    filter: brightness(1.5) drop-shadow(0 0 60px #d4bc00);
+  }
+  62% {
+    opacity: 1;
+    filter: brightness(1.1) drop-shadow(0 0 20px #c0aa00);
+  }
+  72% {
+    opacity: 0.4;
+    filter: brightness(1.3) drop-shadow(0 0 40px #c8b400);
+  }
+  85% {
+    opacity: 1;
+    filter: brightness(1) drop-shadow(0 0 10px #b8a000);
+  }
+  100% {
+    opacity: 0.22;
+    transform: translateY(0) scaleY(1);
+    filter: brightness(1) drop-shadow(0 0 4px #b8a000);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 16px;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.hero-accent {
+  display: inline-block;
+  /* Dark: yellow text. Light: yellow underline, dark text */
+  color: var(--accent-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+/* ---- Shoes section ---- */
+
+#shoes {
+  padding-top: 56px;
+}
+
+/* ---- About card ---- */
+
+.about-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 720px;
+  margin: 0 0 64px;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.about-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+
+.about-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 24px 0 10px;
+}
+
+.about-card p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.about-card ul {
+  padding-left: 20px;
+  margin: 0 0 8px;
+}
+
+.about-card li {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.about-card strong { color: var(--text-primary); }
+.about-card s      { color: var(--text-muted); }
+
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  color: var(--code-text);
+  border-radius: 8px;
+  padding: 20px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  margin: 0 0 16px;
+}
+
+code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--inline-code-bg);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent-text);
+}
+
+/* ---- Footer ---- */
+
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  transition: border-color 0.25s;
+}
+
+.site-footer p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 600px) {
+  .about-card { padding: 24px; }
+  .hero { padding: 56px 0 48px; }
+  .hero-bolt { display: none; }
+}
