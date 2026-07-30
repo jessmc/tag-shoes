@@ -2,6 +2,8 @@
 
 A React + Vite front-end portfolio project simulating a shoe e-commerce product page. Built as a take-home / interview demo.
 
+**Live demo:** [tag-shoes.netlify.app](https://tag-shoes.netlify.app)
+
 ---
 
 ## Setup & running locally
