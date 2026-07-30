@@ -40,7 +40,6 @@ export default function App() {
               className="nav-shop-all"
               onClick={() => setShopView('grid')}
             >Shop All</a>
-            <a href="#about">About</a>
             <button
               className="cart-btn"
               aria-label={`Shopping bag, ${cartCount} item${cartCount !== 1 ? 's' : ''}`}
@@ -89,41 +88,11 @@ export default function App() {
           <ShoeGrid shoes={shoes} view={shopView} onViewChange={setShopView} onAddToBag={() => setCartCount((c) => c + 1)} />
         </section>
 
-        <section id="about" className="container">
-          <div className="about-card">
-            <h2>About this project</h2>
-            <p>
-              Built with <strong>React + Vite</strong> as a take-home / portfolio demo showcasing a best-selling shoe carousel.
-            </p>
-            <ul>
-              <li>Horizontally-scrollable carousel with prev / next controls and scroll-snap</li>
-              <li>
-                <strong>Color swatches</strong> — clicking a swatch swaps the product image to the matching colorway in real time (local state per card, no prop drilling)
-              </li>
-              <li>Sale prices with <s>strikethrough original price</s></li>
-              <li><strong>Best Seller</strong> badge driven by data</li>
-              <li>Dark / light theme toggle, persisted to localStorage</li>
-              <li>CSS Modules for scoped, collision-free styles</li>
-              <li>Accessible markup — ARIA labels on swatches, carousel controls, and theme toggle</li>
-              <li>Lazy-loaded images</li>
-            </ul>
-            <h3>Run locally</h3>
-            <pre className="code-block">
-{`git clone <repo-url>
-cd tag-shoes
-npm install
-npm run dev`}
-            </pre>
-            <p>
-              Then open <code>http://localhost:5173</code> in your browser.
-            </p>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">
         <div className="container">
-          <p>TAG Shoes &mdash; demo project &copy; 2025</p>
+          <p>TAG Shoes &copy; 2026</p>
         </div>
       </footer>
     </div>
